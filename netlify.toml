@@ -1,0 +1,10 @@
+# The repository only contains TrackWorldBD.zip (a plain HTML/CSS + PHP/MySQL
+# project made for XAMPP). There is no framework or package manager, so the
+# build simply extracts the archive and publishes its static files.
+#
+# PHP can't run on Netlify, so the .php pages, the SQL dump and the XAMPP notes
+# are removed from the output. This also keeps config.php (database settings)
+# from being served as plain text.
+[build]
+  command = "rm -rf .netlify-build dist && python3 -m zipfile -e TrackWorldBD.zip .netlify-build && mkdir -p dist && cp -R .netlify-build/Proyecto1/. dist/ && rm -f dist/*.php dist/*.sql dist/LEAMEPROFE.txt && rm -rf .netlify-build"
+  publish = "dist"
